@@ -17,13 +17,12 @@ It must not claim to establish intent, credibility, abuse, or guilt. A short exc
 
 ## What’s in this repository
 
-- `profiles/` — Hermes profile configuration for this distribution
 - `skills/` — the conversation-analysis skill and its instructions
+- `scripts/` -- scripts used by the agent or for evaluation processes
 - `evals/` — evaluation examples, expected behaviors, and scoring guidance
 - `CITATION.cff` — suggested citation information
 - `LICENSE` — Apache License 2.0
 
-> Adjust this list to match the repository’s actual file layout.
 
 ## Requirements
 
@@ -31,20 +30,23 @@ It must not claim to establish intent, credibility, abuse, or guilt. A short exc
 - A model/provider configured for Hermes
 - Git
 
-Follow the official Hermes installation and profile documentation for your platform and version. This repository is a distribution built on Hermes; it is not an official Hermes or Nous Research product.
+Follow the [official Hermes installation](https://hermesagent.com/docs/user-guide/profile-distributions#for-installers-using-a-distribution) and profile documentation for your platform and version. This repository is a distribution built on Hermes; it is not an official Hermes or Nous Research product.
 
 ## Getting started
 
 1. Install and configure Hermes using its official instructions.
 2. Clone this repository:
 
-   ```bash
-   git clone <YOUR\_REPOSITORY\_URL>
-   cd conversation-patterns
-
+```bash
+git clone https://github.com/astamenos/darvo-detector.git
+cd conversation-patterns
+```
 
 
 ## Agent Tool Configuration
+
+These are the tools the agent has access to
+
 - [X] 🔍 Web Search & Scraping  (web_search, web_extract)
 - [ ] 🌐 Browser Automation  (navigate, click, type, scroll)
 - [ ] 💻 Terminal & Processes  (terminal, process)
@@ -60,7 +62,7 @@ Follow the official Hermes installation and profile documentation for your platf
 - [ ] 📋 Task Planning  (todo_list)
 - [ ] 📌 Kanban  (opt-in task board tools for this platform)
 - [X] 💾 Memory  (persistent memory across sessions)
-- [ ] 🔎 Session Search  (search past conversations)
+- [x] 🔎 Session Search  (search past conversations)
 - [ ] 🔌 Connections  (remote connector tools and account authorization)
 - [ ] ❓ Clarifying Questions  (clarify)
 - [ ] 👥 Task Delegation  (delegate_task)
@@ -81,4 +83,5 @@ This project draws on research examining DARVO, responses to confrontation, cred
 - Harsey, S. J., & Freyd, J. J. (2023). The Influence of Deny, Attack, Reverse Victim and Offender and Insincere Apologies on Perceptions of Sexual Assault. *Journal of Interpersonal Violence, 38*(17–18), 9985–10008. https://doi.org/10.1177/08862605231169751
 - Harsey, S. J., Zurbriggen, E. L., & Freyd, J. J. (2017). Perpetrator Responses to Victim Confrontation: DARVO and Victim Self-Blame. *Journal of Aggression, Maltreatment & Trauma, 26*(6), 644–663. https://doi.org/10.1080/10926771.2017.1320777
 ---
+
 These works address different questions and populations. The project should not treat them as evidence that an AI system can reliably identify DARVO in an individual conversation. See the studies themselves for their methods, findings, and limitations.

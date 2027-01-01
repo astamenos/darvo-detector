@@ -1,0 +1,11 @@
+Distribution: darvo-detector
+Version:      1.0.0
+Description:  Autonomous DARVO detector
+Author:       Your Name
+Requires:     Hermes >=0.12.0
+Source:       https://github.com/astamenos/darvo-detector
+Installed:    2027-01-01T12:50:32+00:00
+
+Environment variables:
+  OPENAI_API_KEY (required) — OpenAI API key (for model access)
+  SERPAPI_KEY (optional) — SerpAPI key for web search

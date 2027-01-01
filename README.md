@@ -42,6 +42,34 @@ Follow the official Hermes installation and profile documentation for your platf
    git clone <YOUR\_REPOSITORY\_URL>
    cd conversation-patterns
 
+
+
+## Agent Tool Configuration
+- [X] 🔍 Web Search & Scraping  (web_search, web_extract)
+- [ ] 🌐 Browser Automation  (navigate, click, type, scroll)
+- [ ] 💻 Terminal & Processes  (terminal, process)
+- [X] 📁 File Operations  (read, write, patch, search)
+- [ ] ⚡ Code Execution  (execute_code)
+- [X] 👁️  Vision / Image Analysis  (vision_analyze)
+- [ ]  🎬 Video Analysis  (video_analyze (requires video-capable model))
+- [ ] 🎨 Image Generation  (image_generate)  [no API key]
+- [ ] 🎬 Video Generation  (video_generate (text/image/reference))  [no API key]
+- [ ] 🐦 X (Twitter) Search  (x_search (requires xAI OAuth or XAI_API_KEY))  [no API key]
+- [ ] 🔊 Text-to-Speech  (text_to_speech)
+- [X] 📚 Skills  (list, view, manage)
+- [ ] 📋 Task Planning  (todo_list)
+- [ ] 📌 Kanban  (opt-in task board tools for this platform)
+- [X] 💾 Memory  (persistent memory across sessions)
+- [ ] 🔎 Session Search  (search past conversations)
+- [ ] 🔌 Connections  (remote connector tools and account authorization)
+- [ ] ❓ Clarifying Questions  (clarify)
+- [ ] 👥 Task Delegation  (delegate_task)
+- [ ] ⏰ Cron Jobs  (create/list/update/pause/resume/run, with optional attached skills)
+- [ ] 🖱️  Computer Use (macOS/Windows/Linux)  (background desktop control via cua-driver)
+- [ ] 🔌 A2A  (A2A (Agent-to-Agent) protocol v1.0 support for Hermes Agent — both directions of the open Linux Foundation standard for inter
+- [ ] 🔌 Mobile Device  (Push notifications (APNs and FCM through a push relay, with encrypted previews and Live Activity snapshots) and pai
+
+
 ## Research background
 
 This project draws on research examining DARVO, responses to confrontation, credibility judgments, victim self-blame, and the use of DARVO-related language in legal contexts. The studies below provide background for the concepts and risks this project considers; they do **not** validate this agent, its classifications, or any particular analysis it produces.
@@ -52,5 +80,5 @@ This project draws on research examining DARVO, responses to confrontation, cred
 - Harsey, S. J., & Freyd, J. J. (2022). Defamation and DARVO. *Journal of Trauma & Dissociation, 23*(5), 481–489. https://doi.org/10.1080/15299732.2022.2111510
 - Harsey, S. J., & Freyd, J. J. (2023). The Influence of Deny, Attack, Reverse Victim and Offender and Insincere Apologies on Perceptions of Sexual Assault. *Journal of Interpersonal Violence, 38*(17–18), 9985–10008. https://doi.org/10.1177/08862605231169751
 - Harsey, S. J., Zurbriggen, E. L., & Freyd, J. J. (2017). Perpetrator Responses to Victim Confrontation: DARVO and Victim Self-Blame. *Journal of Aggression, Maltreatment & Trauma, 26*(6), 644–663. https://doi.org/10.1080/10926771.2017.1320777
-
+---
 These works address different questions and populations. The project should not treat them as evidence that an AI system can reliably identify DARVO in an individual conversation. See the studies themselves for their methods, findings, and limitations.

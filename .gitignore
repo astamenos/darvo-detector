@@ -1,0 +1,38 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+auth.json
+auth.lock
+credentials/
+mcp-tokens/
+
+# User data and runtime state
+memories/
+sessions/
+logs/
+plans/
+workspace/
+home/
+local/
+
+# Runtime databases and process state
+*.db
+*.db-shm
+*.db-wal
+gateway.pid
+gateway_state.json
+processes.json
+active_profile
+
+# Caches, generated files, and backups
+cache/
+image_cache/
+audio_cache/
+document_cache/
+browser_screenshots/
+checkpoints/
+sandboxes/
+backups/
+__pycache__/
+*.py[cod]

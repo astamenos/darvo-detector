@@ -1,0 +1,88 @@
+model:
+  default: gemma4-64k:latest
+  provider: custom:ollama-launch
+providers:
+  ollama-launch:
+    api: http://127.0.0.1:11434/v1
+    default_model: gemma4-64k:latest
+    models:
+      - gemma4-64k:latest
+      - nomic-embed-text:latest
+      - gemma4:latest
+      - qwen3:30b-a3b
+    name: Ollama
+voice:
+  voice_chat_mode: chained
+_config_version: 61
+plugins:
+  enabled:
+    - google
+    - hermes-mobile-app-connector
+    - qqbot
+    - weixin
+  disabled: []
+_default_plugins_installed:
+  - google
+  - hermes-mobile-app-connector
+  - qqbot
+  - weixin
+stt:
+  echo_transcripts: false
+  provider: local
+tts:
+  edge:
+    voice: en-US-BrianNeural
+  openai:
+    voice: fable
+  piper:
+    voice: en_GB-alan-medium
+  provider: piper
+agent:
+  max_turns: 150
+  reasoning_effort: high
+web:
+  backend: ddgs
+platform_toolsets:
+  cli:
+    - file
+    - memory
+    - session_search
+    - skills
+    - vision
+    - web
+known_plugin_toolsets:
+  cli:
+    - a2a
+    - mobile_device
+known_builtin_toolsets:
+  cli:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - discord
+    - discord_admin
+    - file
+    - image_gen
+    - kanban
+    - memory
+    - session_search
+    - skills
+    - stt
+    - terminal
+    - todo
+    - tts
+    - video
+    - video_gen
+    - vision
+    - web
+    - x_search
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2

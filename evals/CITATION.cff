@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+title: "DARVO Pattern Analysis: A Hermes Agent Distribution"
+abstract: >-
+  A Hermes Agent distribution that, on explicit request, examines user-provided
+  text for possible denial, attack, and reversal patterns associated with DARVO.
+  It describes textual evidence and uncertainty without determining intent,
+  truth, abuse, or guilt.
+type: software
+authors:
+  - family-names: Stamenos
+    given-names: Apostolos
+    orcid: "https://orcid.org/0009-0008-4181-7080"
+repository-code: "https://github.com/apostolos/darvo-detector"
+license: Apache-2.0
+version: 0.1.0
+keywords:
+  - Hermes Agent
+  - DARVO
+  - conversation analysis
+  - responsible AI
+  - evaluation

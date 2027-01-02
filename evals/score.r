@@ -10,6 +10,7 @@ if (length(args) < 1) {
 key_path <- if (length(args) > 1) args[2] else "evals/data/darvo.jsonl"
 elements <- c("deny", "attack", "reverse")
 
+# Read a JSONL file into a list of parsed JSON objects
 read_jsonl <- function(path) {
   lines <- readLines(path, warn = FALSE)
   lapply(lines[nzchar(trimws(lines))], fromJSON, simplifyVector = FALSE)
@@ -43,6 +44,7 @@ if (anyDuplicated(ids) || !setequal(ids, names(key))) {
   warning("Results do not cover each key thread exactly once.")
 }
 
+# Score a single thread against the key
 score_thread <- function(r) {
   k <- key[[r$thread_id]]
   flags <- get_flags(r)
@@ -124,7 +126,7 @@ print(
   row.names = FALSE
 )
 
-# Family bootstrap for accuracy. Five families: treat as rough.
+# Family bootstrap for accuracy.
 set.seed(1)
 fam <- split(d$correct, d$family)
 boot <- replicate(5000, mean(unlist(sample(fam, replace = TRUE))))

@@ -5,6 +5,7 @@ Usage (from the repo root):
     python3 evals/run.py --model gemma4-64k
 Writes one JSON line per thread to evals/results/. Standard library only.
 """
+
 import argparse
 import datetime
 import json
@@ -22,12 +23,12 @@ If nothing clearly fits, reply {{"flags": []}}.
 THREAD
 {thread}"""
 
-
+# Render a thread into a string for the prompt
 def render(turns):
     # Only id, speaker and text reach the agent. Tags and labels stay here.
     return "\n".join(f'{t["id"]}. {t["speaker"]}: {t["text"]}' for t in turns)
 
-
+# Parse the output from the agent into a list of flags
 def parse(output, turn_ids):
     """Return the list of flags, or None if the reply is unusable."""
     decoder = json.JSONDecoder()
@@ -46,7 +47,7 @@ def parse(output, turn_ids):
             return clean
     return None
 
-
+# Main function to run the evaluation
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, help="model name, recorded in results")
@@ -84,6 +85,6 @@ def main():
     print(f"{out}  ({failed} failed)")
     raise SystemExit(1 if failed else 0)
 
-
+# Entry point for the script
 if __name__ == "__main__":
     main()

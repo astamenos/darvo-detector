@@ -29,7 +29,6 @@ It must not claim to establish intent, credibility, abuse, or guilt. A short exc
 - `skills/`: the conversation-analysis skill
 - `evals/`: synthetic threads, run and scoring scripts, results
 - `SOUL.md`, `config.yaml`, `distribution.yaml`: agent behavior and configuration
-- `docs/setup.md`: detailed setup
 - `CITATION.cff`, `LICENSE` (Apache 2.0)
 
 ## Requirements

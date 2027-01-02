@@ -1,8 +1,17 @@
 # DARVO Detector
 
-A cautious Hermes Agent distribution for examining user-provided conversation text for **possible DARVO-like patterns**—without deciding who is telling the truth, diagnosing anyone, or determining whether abuse occurred.
+A cautious Hermes Agent distribution for examining user-provided conversation text for **possible DARVO-like patterns**, without deciding who is telling the truth, diagnosing anyone, or determining whether abuse occurred.
 
 > **Research prototype:** This tool can misread context, miss relevant patterns, or flag ordinary disagreement. Its output is a prompt for careful review, not a verdict or a substitute for professional support.
+
+## Results (preliminary)
+
+On 30 AI-written, unvalidated threads (`gemma4-64k`), the full DARVO verdict matched the key on 27:
+
+- 12 of 15 DARVO threads flagged (one miss was an unusable reply format, two were subtle DARVO).
+- 0 of 15 non-DARVO threads flagged.
+
+Method, per-element scores, and limits: [`evals/`](evals/README.md).
 
 ## What it does
 
@@ -17,60 +26,44 @@ It must not claim to establish intent, credibility, abuse, or guilt. A short exc
 
 ## What’s in this repository
 
-- `skills/` — the conversation-analysis skill and its instructions
-- `scripts/` -- scripts used by the agent or for evaluation processes
-- `evals/` — evaluation examples, expected behaviors, and scoring guidance
-- `CITATION.cff` — suggested citation information
-- `LICENSE` — Apache License 2.0
-
+- `skills/`: the conversation-analysis skill
+- `evals/`: synthetic threads, run and scoring scripts, results
+- `SOUL.md`, `config.yaml`, `distribution.yaml`: agent behavior and configuration
+- `docs/setup.md`: detailed setup
+- `CITATION.cff`, `LICENSE` (Apache 2.0)
 
 ## Requirements
 
-- A working Hermes Agent installation
-- A model/provider configured for Hermes
+- [Hermes Agent](https://hermes-agent.nousresearch.com/docs/user-guide/profile-distributions) 0.12.0 or later
 - Git
+- [Ollama](https://ollama.com) with the model named in `config.yaml` (`gemma4-64k`)
 
-Follow the [official Hermes installation](https://hermesagent.com/docs/user-guide/profile-distributions#for-installers-using-a-distribution) and profile documentation for your platform and version. This repository is a distribution built on Hermes; it is not an official Hermes or Nous Research product.
+This is a distribution built on Hermes, not an official Hermes or Nous Research product.
 
 ## Getting started
 
-1. Install and configure Hermes using its official instructions.
-2. Clone this repository:
-
 ```bash
-git clone https://github.com/astamenos/darvo-detector.git
-cd conversation-patterns
+hermes profile install github.com/astamenos/darvo-detector --alias
+darvo-detector chat
 ```
 
+Then paste the text and ask for a DARVO pattern analysis.
 
-## Agent Tool Configuration
+## Tool configuration
 
-These are the tools the agent has access to
+The agent gets only what the analysis needs, because the input may be sensitive.
 
-- [X] 🔍 Web Search & Scraping  (web_search, web_extract)
-- [ ] 🌐 Browser Automation  (navigate, click, type, scroll)
-- [ ] 💻 Terminal & Processes  (terminal, process)
-- [X] 📁 File Operations  (read, write, patch, search)
-- [ ] ⚡ Code Execution  (execute_code)
-- [X] 👁️  Vision / Image Analysis  (vision_analyze)
-- [ ]  🎬 Video Analysis  (video_analyze (requires video-capable model))
-- [ ] 🎨 Image Generation  (image_generate)  [no API key]
-- [ ] 🎬 Video Generation  (video_generate (text/image/reference))  [no API key]
-- [ ] 🐦 X (Twitter) Search  (x_search (requires xAI OAuth or XAI_API_KEY))  [no API key]
-- [ ] 🔊 Text-to-Speech  (text_to_speech)
-- [X] 📚 Skills  (list, view, manage)
-- [ ] 📋 Task Planning  (todo_list)
-- [ ] 📌 Kanban  (opt-in task board tools for this platform)
-- [X] 💾 Memory  (persistent memory across sessions)
-- [x] 🔎 Session Search  (search past conversations)
-- [ ] 🔌 Connections  (remote connector tools and account authorization)
-- [ ] ❓ Clarifying Questions  (clarify)
-- [ ] 👥 Task Delegation  (delegate_task)
-- [ ] ⏰ Cron Jobs  (create/list/update/pause/resume/run, with optional attached skills)
-- [ ] 🖱️  Computer Use (macOS/Windows/Linux)  (background desktop control via cua-driver)
-- [ ] 🔌 A2A  (A2A (Agent-to-Agent) protocol v1.0 support for Hermes Agent — both directions of the open Linux Foundation standard for inter
-- [ ] 🔌 Mobile Device  (Push notifications (APNs and FCM through a push relay, with encrypted previews and Live Activity snapshots) and pai
+| Tool | Status | Reason |
+|---|---|---|
+| Skills | On | Runs the analysis |
+| Web search | Off | Could send private text off the device |
+| Memory | Off | Would retain private text across chats |
+| Session search | Off | Would expose earlier chats |
+| File operations | Off | Pasted text needs no file access |
+| Vision | Off | Screenshots are out of scope |
+| Messaging plugins | Off | No reason to connect outside services |
 
+Hermes may still save session history on your device.
 
 ## Research background
 
@@ -82,6 +75,5 @@ This project draws on research examining DARVO, responses to confrontation, cred
 - Harsey, S. J., & Freyd, J. J. (2022). Defamation and DARVO. *Journal of Trauma & Dissociation, 23*(5), 481–489. https://doi.org/10.1080/15299732.2022.2111510
 - Harsey, S. J., & Freyd, J. J. (2023). The Influence of Deny, Attack, Reverse Victim and Offender and Insincere Apologies on Perceptions of Sexual Assault. *Journal of Interpersonal Violence, 38*(17–18), 9985–10008. https://doi.org/10.1177/08862605231169751
 - Harsey, S. J., Zurbriggen, E. L., & Freyd, J. J. (2017). Perpetrator Responses to Victim Confrontation: DARVO and Victim Self-Blame. *Journal of Aggression, Maltreatment & Trauma, 26*(6), 644–663. https://doi.org/10.1080/10926771.2017.1320777
----
 
 These works address different questions and populations. The project should not treat them as evidence that an AI system can reliably identify DARVO in an individual conversation. See the studies themselves for their methods, findings, and limitations.

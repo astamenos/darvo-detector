@@ -7,7 +7,7 @@ Model: gemma4-64k. 30 threads, 5 families.
 | Attack | 23/25 | 23/38 |
 | Reverse | 14/22 | 14/14 |
 
-Full DARVO: sensitivity 12/15 (95% CI 0.55 to 0.93), specificity 15/15 (95% CI 0.80 to 1.00). Given the small sample size, these confident intervals are not necessarily valid inferences about the statistical properties of the estimator.
+Full DARVO: sensitivity 12/15 (95% CI 0.55 to 0.93), specificity 15/15 (95% CI 0.80 to 1.00). Given the small sample size, these confidence intervals are not necessarily valid inferences about the statistical properties of the estimator.
 
 ## Results by category
 
@@ -29,11 +29,13 @@ The Blatant miss was an unusable reply format.
 
 ## Limits
 - Claude wrote threads and labels.
-- No human validation.
+- No human validation yet.
 - Short threads only.
 - Prompt requests JSON, unlike normal use.
 - Element counts exclude T26.
 
 ## Run
+```
 python3 evals/run.py --model gemma4-64k
 Rscript evals/score.R evals/results/<file>.jsonl
+```
